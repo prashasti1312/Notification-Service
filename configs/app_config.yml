@@ -1,0 +1,20 @@
+kafka:
+  bootStrapServers: "localhost:9092"
+  groupId: "notification-group"
+  autoOffsetReset: "earliest"
+
+redis:
+  addr: "localhost:6379"
+  db: 0
+  pwd: ""
+
+mysql:
+  dsn: "root:password@tcp(localhost:3306)/notificationservice?charset=utf8mb4&parseTime=True&loc=Local"
+
+# Bearer token for API authentication. Override via AUTH_TOKEN env var in production.
+authToken: "password123"
+
+# processing_mode controls how SMS requests are handled after DB insert.
+# "kafka"  → publishes to Kafka topic; consumer picks up and sends (default)
+# "direct" → sends SMS synchronously within the same request
+processingMode: "kafka"
